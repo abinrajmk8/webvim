@@ -7,3 +7,9 @@ test("delete operator", () => {
   assert.deepEqual(parser.feed("d"), { status: "pending" });
   assert.deepEqual(parser.feed("d"), { status: "command", operator: "delete" });
 });
+
+test("yank operator", () => {
+  const parser = new CommandParser();
+  assert.deepEqual(parser.feed("y"), { status: "pending" });
+  assert.deepEqual(parser.feed("y"), { status: "command", operator: "yank" });
+});
