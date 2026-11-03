@@ -13,3 +13,10 @@ test("yank operator", () => {
   assert.deepEqual(parser.feed("y"), { status: "pending" });
   assert.deepEqual(parser.feed("y"), { status: "command", operator: "yank" });
 });
+
+test("operator replacement", () => {
+  const parser = new CommandParser();
+  parser.feed("d");
+  assert.deepEqual(parser.feed("y"), { status: "pending" });
+  assert.deepEqual(parser.feed("y"), { status: "command", operator: "yank" });
+});
