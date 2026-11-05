@@ -27,3 +27,10 @@ test("operator cancellation", () => {
   assert.deepEqual(parser.feed("h"), { status: "none" });
   assert.deepEqual(parser.feed("y"), { status: "pending" });
 });
+
+test("parser reset", () => {
+  const parser = new CommandParser();
+  parser.feed("d");
+  parser.reset();
+  assert.deepEqual(parser.feed("d"), { status: "pending" });
+});
