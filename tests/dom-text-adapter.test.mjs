@@ -5,3 +5,7 @@ import { inputTypeIsSupported, lineStarts, TextControlAdapter } from "../adapter
 test("empty buffer line starts", () => {
   assert.deepEqual(lineStarts(""), [0]);
 });
+
+test("consecutive blank line offsets", () => {
+  assert.deepEqual(lineStarts("a\n\nb"), [0, 2, 3]);
+});
