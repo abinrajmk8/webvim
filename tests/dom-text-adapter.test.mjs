@@ -9,3 +9,7 @@ test("empty buffer line starts", () => {
 test("consecutive blank line offsets", () => {
   assert.deepEqual(lineStarts("a\n\nb"), [0, 2, 3]);
 });
+
+test("trailing newline offsets", () => {
+  assert.deepEqual(lineStarts("ab\n"), [0, 3]);
+});
