@@ -13,3 +13,7 @@ test("consecutive blank line offsets", () => {
 test("trailing newline offsets", () => {
   assert.deepEqual(lineStarts("ab\n"), [0, 3]);
 });
+
+test("CRLF line offsets", () => {
+  assert.deepEqual(lineStarts("a\r\nb"), [0, 3]);
+});
