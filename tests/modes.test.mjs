@@ -6,3 +6,12 @@ test("initial editor mode", () => {
   assert.equal(new ModeManager().mode, "normal");
   assert.equal(new ModeManager("insert").mode, "insert");
 });
+
+test("mode transition notifications", () => {
+  const modes = new ModeManager();
+  const transitions = [];
+  modes.subscribe((next, previous) => transitions.push([next, previous]));
+  modes.set("insert");
+  modes.set("normal");
+  assert.deepEqual(transitions, [["insert", "normal"], ["normal", "insert"]]);
+});
