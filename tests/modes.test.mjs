@@ -15,3 +15,9 @@ test("mode transition notifications", () => {
   modes.set("normal");
   assert.deepEqual(transitions, [["insert", "normal"], ["normal", "insert"]]);
 });
+
+test("redundant mode updates", () => {
+  const modes = new ModeManager();
+  modes.subscribe(() => assert.fail("Unexpected mode notification"));
+  modes.set("normal");
+});
