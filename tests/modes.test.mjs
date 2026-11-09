@@ -21,3 +21,11 @@ test("redundant mode updates", () => {
   modes.subscribe(() => assert.fail("Unexpected mode notification"));
   modes.set("normal");
 });
+
+test("mode listener cleanup", () => {
+  const modes = new ModeManager();
+  const unsubscribe = modes.subscribe(() => assert.fail("Unexpected mode notification"));
+  unsubscribe();
+  modes.set("insert");
+  assert.equal(modes.mode, "insert");
+});
