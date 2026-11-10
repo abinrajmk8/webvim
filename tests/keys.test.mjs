@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { isTextMutatingKey } from "../core/keys.ts";
+import { isTextMutatingKey, isUnmodified } from "../core/keys.ts";
 
 const plainKey = { ctrl: false, alt: false, meta: false, shift: false };
 
@@ -20,4 +20,11 @@ test("keeps Ctrl and Meta shortcuts available in normal mode", () => {
     isTextMutatingKey({ ...plainKey, key: "v", meta: true }),
     false,
   );
+});
+
+test("shifted Vim bindings", () => {
+  assert.equal(isUnmodified({ ...plainKey, key: "I", shift: true }), true);
+  for (const modifier of ["ctrl", "alt", "meta"]) {
+    assert.equal(isUnmodified({ ...plainKey, key: "i", [modifier]: true }), false);
+  }
 });
