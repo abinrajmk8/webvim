@@ -28,3 +28,12 @@ test("shifted Vim bindings", () => {
     assert.equal(isUnmodified({ ...plainKey, key: "i", [modifier]: true }), false);
   }
 });
+
+test("named editing keys", () => {
+  for (const key of ["Enter", "Backspace", "Delete", "Tab"]) {
+    assert.equal(isTextMutatingKey({ ...plainKey, key }), true, key);
+  }
+  for (const key of ["Escape", "ArrowLeft", "F2"]) {
+    assert.equal(isTextMutatingKey({ ...plainKey, key }), false, key);
+  }
+});
