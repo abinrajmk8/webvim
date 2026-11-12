@@ -37,3 +37,7 @@ test("named editing keys", () => {
     assert.equal(isTextMutatingKey({ ...plainKey, key }), false, key);
   }
 });
+
+test("Unicode text input", () => {
+  assert.equal(isTextMutatingKey({ ...plainKey, key: "🙂" }), true);
+});
