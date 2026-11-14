@@ -17,3 +17,9 @@ test("trailing newline offsets", () => {
 test("CRLF line offsets", () => {
   assert.deepEqual(lineStarts("a\r\nb"), [0, 3]);
 });
+
+test("supported input types", () => {
+  for (const type of ["TEXT", "search", "email", "url", "tel"]) {
+    assert.equal(inputTypeIsSupported({ type }), true, type);
+  }
+});
