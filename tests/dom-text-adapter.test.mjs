@@ -29,3 +29,44 @@ test("unsupported input types", () => {
     assert.equal(inputTypeIsSupported({ type }), false, type);
   }
 });
+
+function textarea(t, value, start, end = start) {
+  class Textarea extends EventTarget {
+    style = { getPropertyValue: () => "", getPropertyPriority: () => "" };
+    value = value;
+    selectionStart = start;
+    selectionEnd = end;
+
+    setSelectionRange(start, end) {
+      this.selectionStart = start;
+      this.selectionEnd = end;
+    }
+
+    setRangeText(replacement, start, end, selectionMode) {
+      this.value = this.value.slice(0, start) + replacement + this.value.slice(end);
+      assert.equal(selectionMode, "start");
+      this.setSelectionRange(start, start);
+    }
+  }
+
+  globalThis.HTMLTextAreaElement = Textarea;
+  globalThis.InputEvent = Event;
+  t.after(() => {
+    delete globalThis.HTMLTextAreaElement;
+    delete globalThis.InputEvent;
+  });
+  return new Textarea();
+}
+
+function assertCaret(root, position) {
+  assert.equal(root.selectionStart, position);
+  assert.equal(root.selectionEnd, position);
+}
+
+test("textarea-only capabilities", (t) => {
+  const root = textarea(t, "", 0);
+  const adapter = new TextControlAdapter(root);
+  assert.ok(adapter.capabilities.has("vertical-motion"));
+  assert.ok(adapter.capabilities.has("line-operations"));
+  assert.equal(new TextControlAdapter({ style: root.style }).capabilities.has("line-operations"), false);
+});
