@@ -12,3 +12,9 @@ test("editor bridge request payload", () => {
   assert.equal(received.bubbles, true);
   assert.equal(received.composed, true);
 });
+
+test("editor bridge acknowledgment", () => {
+  const target = new EventTarget();
+  target.addEventListener(EDITOR_BRIDGE_EVENT, (event) => event.preventDefault());
+  assert.equal(sendEditorBridgeRequest(target, { adapterId: "example", operation: "probe" }), true);
+});
