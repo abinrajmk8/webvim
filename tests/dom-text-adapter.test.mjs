@@ -23,3 +23,9 @@ test("supported input types", () => {
     assert.equal(inputTypeIsSupported({ type }), true, type);
   }
 });
+
+test("unsupported input types", () => {
+  for (const type of ["password", "number", "checkbox", "date"]) {
+    assert.equal(inputTypeIsSupported({ type }), false, type);
+  }
+});
