@@ -109,3 +109,12 @@ test("vertical buffer limits", (t) => {
   adapter.moveCursor("down");
   assertCaret(root, 1);
 });
+
+test("horizontal motion clearing the preferred column", (t) => {
+  const root = textarea(t, "abcd\nx\n1234", 3);
+  const adapter = new TextControlAdapter(root);
+  adapter.moveCursor("down");
+  adapter.moveCursor("left");
+  adapter.moveCursor("down");
+  assertCaret(root, 7);
+});
