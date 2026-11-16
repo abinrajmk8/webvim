@@ -124,3 +124,9 @@ test("forward word motion across punctuation", (t) => {
   new TextControlAdapter(root).moveByWord("forward");
   assertCaret(root, 5);
 });
+
+test("backward word motion across punctuation", (t) => {
+  const root = textarea(t, "one, two", 5);
+  new TextControlAdapter(root).moveByWord("backward");
+  assertCaret(root, 0);
+});
