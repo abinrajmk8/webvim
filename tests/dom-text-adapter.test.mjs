@@ -101,3 +101,11 @@ test("vertical preferred column", (t) => {
   adapter.moveCursor("down");
   assertCaret(root, 10);
 });
+
+test("vertical buffer limits", (t) => {
+  const root = textarea(t, "abc", 1);
+  const adapter = new TextControlAdapter(root);
+  adapter.moveCursor("up");
+  adapter.moveCursor("down");
+  assertCaret(root, 1);
+});
