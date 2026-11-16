@@ -82,3 +82,13 @@ test("rightward selection collapse", (t) => {
   new TextControlAdapter(root).moveCursor("right");
   assertCaret(root, 3);
 });
+
+test("horizontal buffer limits", (t) => {
+  const root = textarea(t, "ab", 0);
+  const adapter = new TextControlAdapter(root);
+  adapter.moveCursor("left");
+  assertCaret(root, 0);
+  root.setSelectionRange(2, 2);
+  adapter.moveCursor("right");
+  assertCaret(root, 2);
+});
