@@ -70,3 +70,9 @@ test("textarea-only capabilities", (t) => {
   assert.ok(adapter.capabilities.has("line-operations"));
   assert.equal(new TextControlAdapter({ style: root.style }).capabilities.has("line-operations"), false);
 });
+
+test("leftward selection collapse", (t) => {
+  const root = textarea(t, "abcd", 1, 3);
+  new TextControlAdapter(root).moveCursor("left");
+  assertCaret(root, 1);
+});
