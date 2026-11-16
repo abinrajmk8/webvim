@@ -92,3 +92,12 @@ test("horizontal buffer limits", (t) => {
   adapter.moveCursor("right");
   assertCaret(root, 2);
 });
+
+test("vertical preferred column", (t) => {
+  const root = textarea(t, "abcd\nx\n1234", 3);
+  const adapter = new TextControlAdapter(root);
+  adapter.moveCursor("down");
+  assertCaret(root, 6);
+  adapter.moveCursor("down");
+  assertCaret(root, 10);
+});
