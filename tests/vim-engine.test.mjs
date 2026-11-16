@@ -25,3 +25,12 @@ test("keys without an active editor", () => {
   assert.equal(engine.handleKey(stroke("i"), null).consume, false);
   assert.equal(engine.mode, "normal");
 });
+
+test("insert mode entry", () => {
+  const engine = new VimEngine(new ModeManager());
+  const modes = [];
+  const editor = { capabilities: new Set(["cursor-presentation"]), setMode: (mode) => modes.push(mode) };
+  assert.equal(engine.handleKey(stroke("i"), editor).consume, true);
+  assert.equal(engine.mode, "insert");
+  assert.deepEqual(modes, ["insert"]);
+});
