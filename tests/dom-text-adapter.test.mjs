@@ -118,3 +118,9 @@ test("horizontal motion clearing the preferred column", (t) => {
   adapter.moveCursor("down");
   assertCaret(root, 7);
 });
+
+test("forward word motion across punctuation", (t) => {
+  const root = textarea(t, "one, two", 1);
+  new TextControlAdapter(root).moveByWord("forward");
+  assertCaret(root, 5);
+});
