@@ -130,3 +130,9 @@ test("backward word motion across punctuation", (t) => {
   new TextControlAdapter(root).moveByWord("backward");
   assertCaret(root, 0);
 });
+
+test("underscore within a word", (t) => {
+  const root = textarea(t, "one_two three", 0);
+  new TextControlAdapter(root).moveByWord("forward");
+  assertCaret(root, 8);
+});
