@@ -76,3 +76,9 @@ test("leftward selection collapse", (t) => {
   new TextControlAdapter(root).moveCursor("left");
   assertCaret(root, 1);
 });
+
+test("rightward selection collapse", (t) => {
+  const root = textarea(t, "abcd", 1, 3);
+  new TextControlAdapter(root).moveCursor("right");
+  assertCaret(root, 3);
+});
