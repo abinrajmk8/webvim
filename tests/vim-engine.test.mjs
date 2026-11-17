@@ -34,3 +34,8 @@ test("insert mode entry", () => {
   assert.equal(engine.mode, "insert");
   assert.deepEqual(modes, ["insert"]);
 });
+
+test("insert mode typing", () => {
+  const engine = new VimEngine(new ModeManager("insert"));
+  assert.equal(engine.handleKey(stroke("d"), { capabilities: new Set() }).consume, false);
+});
