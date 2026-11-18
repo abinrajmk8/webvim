@@ -136,3 +136,10 @@ test("underscore within a word", (t) => {
   new TextControlAdapter(root).moveByWord("forward");
   assertCaret(root, 8);
 });
+
+test("line yank preserving text and selection", (t) => {
+  const root = textarea(t, "one\ntwo\nthree", 5);
+  assert.equal(new TextControlAdapter(root).yankCurrentLine(), "two");
+  assert.equal(root.value, "one\ntwo\nthree");
+  assertCaret(root, 5);
+});
