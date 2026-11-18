@@ -143,3 +143,13 @@ test("line yank preserving text and selection", (t) => {
   assert.equal(root.value, "one\ntwo\nthree");
   assertCaret(root, 5);
 });
+
+test("deleting a middle line", (t) => {
+  const root = textarea(t, "one\ntwo\nthree", 5);
+  const events = [];
+  root.addEventListener("input", (event) => events.push([event.type, event.bubbles]));
+  assert.equal(new TextControlAdapter(root).deleteCurrentLine(), "two");
+  assert.equal(root.value, "one\nthree");
+  assertCaret(root, 4);
+  assert.deepEqual(events, [["input", true]]);
+});
