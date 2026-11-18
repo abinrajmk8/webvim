@@ -39,3 +39,9 @@ test("insert mode typing", () => {
   const engine = new VimEngine(new ModeManager("insert"));
   assert.equal(engine.handleKey(stroke("d"), { capabilities: new Set() }).consume, false);
 });
+
+test("Escape in host editors", () => {
+  const engine = new VimEngine(new ModeManager("insert"));
+  assert.equal(engine.handleKey(stroke("Escape"), { capabilities: new Set() }).consume, false);
+  assert.equal(engine.mode, "normal");
+});
