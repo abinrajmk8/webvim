@@ -45,3 +45,11 @@ test("Escape in host editors", () => {
   assert.equal(engine.handleKey(stroke("Escape"), { capabilities: new Set() }).consume, false);
   assert.equal(engine.mode, "normal");
 });
+
+test("Escape in editors that own it", () => {
+  const engine = new VimEngine(new ModeManager("insert"));
+  const editor = { capabilities: new Set(["owns-escape"]) };
+  assert.equal(engine.handleKey(stroke("Escape"), editor).consume, true);
+  assert.equal(engine.mode, "normal");
+  assert.equal(engine.handleKey(stroke("Escape"), editor).consume, false);
+});
