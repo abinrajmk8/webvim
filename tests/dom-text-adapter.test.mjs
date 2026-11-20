@@ -153,3 +153,10 @@ test("deleting a middle line", (t) => {
   assertCaret(root, 4);
   assert.deepEqual(events, [["input", true]]);
 });
+
+test("deleting the final line", (t) => {
+  const root = textarea(t, "one\ntwo", 5);
+  assert.equal(new TextControlAdapter(root).deleteCurrentLine(), "two");
+  assert.equal(root.value, "one");
+  assertCaret(root, 3);
+});
