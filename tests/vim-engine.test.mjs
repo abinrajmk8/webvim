@@ -53,3 +53,12 @@ test("Escape in editors that own it", () => {
   assert.equal(engine.mode, "normal");
   assert.equal(engine.handleKey(stroke("Escape"), editor).consume, false);
 });
+
+test("horizontal cursor motions", () => {
+  const engine = new VimEngine(new ModeManager());
+  const moves = [];
+  const editor = { capabilities: new Set(["horizontal-motion"]), moveCursor: (motion) => moves.push(motion) };
+  assert.equal(engine.handleKey(stroke("h"), editor).consume, true);
+  assert.equal(engine.handleKey(stroke("l"), editor).consume, true);
+  assert.deepEqual(moves, ["left", "right"]);
+});
