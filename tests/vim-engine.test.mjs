@@ -62,3 +62,12 @@ test("horizontal cursor motions", () => {
   assert.equal(engine.handleKey(stroke("l"), editor).consume, true);
   assert.deepEqual(moves, ["left", "right"]);
 });
+
+test("vertical motion capability gating", () => {
+  const engine = new VimEngine(new ModeManager());
+  const editor = {
+    capabilities: new Set(["horizontal-motion"]),
+    moveCursor: () => assert.fail("Unexpected vertical motion"),
+  };
+  assert.equal(engine.handleKey(stroke("j"), editor).consume, true);
+});
