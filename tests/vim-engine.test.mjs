@@ -71,3 +71,13 @@ test("vertical motion capability gating", () => {
   };
   assert.equal(engine.handleKey(stroke("j"), editor).consume, true);
 });
+
+test("forward and backward word motions", () => {
+  const engine = new VimEngine(new ModeManager());
+  const moves = [];
+  const editor = { capabilities: new Set(["word-motion"]), moveByWord: (motion) => moves.push(motion) };
+  for (const key of ["w", "b"]) {
+    assert.equal(engine.handleKey(stroke(key), editor).consume, true);
+  }
+  assert.deepEqual(moves, ["forward", "backward"]);
+});
