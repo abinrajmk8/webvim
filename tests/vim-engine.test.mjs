@@ -81,3 +81,13 @@ test("forward and backward word motions", () => {
   }
   assert.deepEqual(moves, ["forward", "backward"]);
 });
+
+test("line deletion", () => {
+  const engine = new VimEngine(new ModeManager());
+  let deletions = 0;
+  const editor = { capabilities: new Set(["line-operations"]), deleteCurrentLine: () => { deletions++; } };
+  assert.equal(engine.handleKey(stroke("d"), editor).consume, true);
+  assert.equal(deletions, 0);
+  assert.equal(engine.handleKey(stroke("d"), editor).consume, true);
+  assert.equal(deletions, 1);
+});
