@@ -91,3 +91,14 @@ test("line deletion", () => {
   assert.equal(engine.handleKey(stroke("d"), editor).consume, true);
   assert.equal(deletions, 1);
 });
+
+test("shortcut cancellation of pending operators", () => {
+  const engine = new VimEngine(new ModeManager());
+  const editor = {
+    capabilities: new Set(["line-operations"]),
+    deleteCurrentLine: () => assert.fail("Unexpected line deletion"),
+  };
+  engine.handleKey(stroke("d"), editor);
+  assert.equal(engine.handleKey({ ...stroke("c"), ctrl: true }, editor).consume, false);
+  assert.equal(engine.handleKey(stroke("d"), editor).consume, true);
+});
