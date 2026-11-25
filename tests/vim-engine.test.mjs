@@ -102,3 +102,11 @@ test("shortcut cancellation of pending operators", () => {
   assert.equal(engine.handleKey({ ...stroke("c"), ctrl: true }, editor).consume, false);
   assert.equal(engine.handleKey(stroke("d"), editor).consume, true);
 });
+
+test("normal mode text suppression", () => {
+  const engine = new VimEngine(new ModeManager());
+  const editor = { capabilities: new Set() };
+  assert.equal(engine.handleKey(stroke("x"), editor).consume, true);
+  assert.equal(engine.handleKey(stroke("Backspace"), editor).consume, true);
+  assert.equal(engine.handleKey(stroke("F2"), editor).consume, false);
+});
