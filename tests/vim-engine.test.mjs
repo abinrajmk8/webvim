@@ -110,3 +110,12 @@ test("normal mode text suppression", () => {
   assert.equal(engine.handleKey(stroke("Backspace"), editor).consume, true);
   assert.equal(engine.handleKey(stroke("F2"), editor).consume, false);
 });
+
+test("asynchronous line yank", async () => {
+  const engine = new VimEngine(new ModeManager());
+  const editor = { capabilities: new Set(["line-operations"]), yankCurrentLine: async () => "copied line" };
+  assert.equal(engine.handleKey(stroke("y"), editor).consume, true);
+  assert.equal(engine.handleKey(stroke("y"), editor).consume, true);
+  await Promise.resolve();
+  assert.equal(engine.register, "copied line");
+});
