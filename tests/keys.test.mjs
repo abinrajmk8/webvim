@@ -10,3 +10,14 @@ test("treats AltGr printable input as text in normal mode", () => {
     true,
   );
 });
+
+test("keeps Ctrl and Meta shortcuts available in normal mode", () => {
+  assert.equal(
+    isTextMutatingKey({ ...plainKey, key: "Enter", ctrl: true }),
+    false,
+  );
+  assert.equal(
+    isTextMutatingKey({ ...plainKey, key: "v", meta: true }),
+    false,
+  );
+});
